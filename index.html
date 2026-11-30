@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Trust Bridge</title>
+
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/hero.css">
+  <link rel="stylesheet" href="./css/escrow-flow.css">
+  <link rel="stylesheet" href="./css/profile-card.css">
+  <link rel="stylesheet" href="./css/sections.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+
+  <script defer src="./js/config.js"></script>
+  <script defer src="./js/discord-live.js"></script>
+  <script defer src="./js/profile-card.js"></script>
+  <script defer src="./js/interactions.js"></script>
+  <script defer src="./js/hero-decode.js"></script>
+  <script defer src="./js/escrow-story.js"></script>
+  <script defer src="./js/snow-canvas.js"></script>
+</head>
+<body>
+  <canvas id="snow-particles-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-layer">
+    <main class="container">
+      <!-- TOP HERO: Interactive Decode Title (Trust Bridge -> Never go first again.) -->
+      <section class="hero-top">
+        <h1 class="hero-morph" id="hero-title" tabindex="0" aria-label="Trust Bridge — Never go first again.">
+          <span class="morph-sizer" aria-hidden="true">Never go first again.</span>
+          <span class="morph-active" id="hero-title-text">Trust Bridge</span>
+        </h1>
+        <p class="hero-desc">
+          We protect buyers and sellers trading gaming accounts, skins, software, and crypto through collateral-backed escrow and non-reversible settlement.
+        </p>
+        <div class="hero-cta-row">
+          <a id="hero-join-btn" href="https://discord.gg/cZ3mmbVUas" class="btn-white" target="_blank" rel="noopener">
+            <span>Join Discord Server</span>
+            <img src="./assets/icons/discord-black.png" alt="" class="discord-btn-icon" aria-hidden="true">
+          </a>
+        </div>
+        <div class="crypto-rails" aria-label="Supported escrow settlement cryptocurrencies">
+          <span class="coin-slot" title="Bitcoin (BTC)">
+            <span class="coin-float">
+              <img src="./assets/coins/coin-btc.png" alt="Bitcoin (BTC)" class="coin-img" width="32" height="32">
+            </span>
+          </span>
+          <span class="coin-slot" title="USD Coin (USDC)">
+            <span class="coin-float">
+              <img src="./assets/coins/coin-usdc.png" alt="USD Coin (USDC)" class="coin-img" width="32" height="32">
+            </span>
+          </span>
+          <span class="coin-slot" title="Monero (XMR)">
+            <span class="coin-float">
+              <img src="./assets/coins/coin-xmr.png" alt="Monero (XMR)" class="coin-img" width="32" height="32">
+            </span>
+          </span>
+          <span class="coin-slot" title="Litecoin (LTC)">
+            <span class="coin-float">
+              <img src="./assets/coins/coin-ltc.png" alt="Litecoin (LTC)" class="coin-img" width="32" height="32">
+            </span>
+          </span>
+          <span class="coin-slot" title="Ethereum (ETH)">
+            <span class="coin-float">
+              <img src="./assets/coins/coin-eth.png" alt="Ethereum (ETH)" class="coin-img" width="32" height="32">
+            </span>
+          </span>
+        </div>
+      </section>
+
+      <hr class="silver-divider" aria-hidden="true">
+
+      <!-- MAIN SPLIT: Borderless Stats Left + 3D Gradient Profile Right -->
+      <section class="main-split" id="about">
+        <div>
+          <span class="eyebrow">01 / TRACK RECORD &amp; OWNERSHIP</span>
+          <h2>Built for Zero-Risk P2P Deals</h2>
+          <p class="about-copy">
+            Every transaction runs inside an isolated private ticket channel with permanent transcripts. Funds stay locked in verified escrow wallets until both parties confirm successful delivery.
+          </p>
+
+          <div class="metrics-grid">
+            <div class="metric-featured">
+              <span class="metric-val count-up" data-target="85000" data-prefix="$" data-suffix="+">$85,000+</span>
+              <span class="metric-label">Volume Traded</span>
+            </div>
+            <div>
+              <span class="metric-val count-up" data-target="1250" data-suffix="+">1,250+</span>
+              <span class="metric-label">Escrow Trades</span>
+            </div>
+            <div>
+              <span class="metric-val count-up" data-target="100" data-suffix="%">100%</span>
+              <span class="metric-label">Success Rate</span>
+            </div>
+            <div>
+              <span class="metric-val count-up" data-target="4500" data-prefix="$">$4,500</span>
+              <span class="metric-label">Verified Collateral</span>
+            </div>
+            <div>
+              <span class="metric-val" id="metric-members">715</span>
+              <span class="metric-label">Live Server Members</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D INTERACTIVE OWNER DISCORD CARD -->
+        <div class="profile-stage">
+          <article class="discord-card-3d" id="owner-card" aria-label="Founder Discord Profile">
+            <div class="card-beam-frame" aria-hidden="true"></div>
+            <div class="card-banner">
+              <span class="card-dots" aria-hidden="true">•••</span>
+            </div>
+
+            <div class="card-body">
+              <div class="avatar-row">
+                <div class="avatar-wrap">
+                  <img id="owner-avatar" src="./assets/icons/phidelio-avatar.png" alt="phidelio Discord avatar">
+                  <span id="owner-status-ring" class="status-ring" data-status="online" title="Discord Status"></span>
+                </div>
+              </div>
+
+              <div class="name-row">
+                <h3 class="profile-name" id="owner-display-name">私</h3>
+              </div>
+
+              <div class="handle-row">
+                <span class="handle-text" id="owner-username">@phidelio</span>
+                <div class="badges-pill" aria-label="Profile Role Badges">
+                  <!-- Badge 1: Founder & Owner (Koruna) -->
+                  <span class="badge-item">
+                    <button type="button" class="badge-btn" aria-describedby="tip-founder" aria-label="Founder and Owner">
+                      <img src="./assets/badges/badge-founder.png" alt="" class="badge-img" aria-hidden="true">
+                    </button>
+                    <span role="tooltip" id="tip-founder" class="badge-tip">Founder &amp; Owner</span>
+                  </span>
+
+                  <!-- Badge 2: Staff -->
+                  <span class="badge-item">
+                    <button type="button" class="badge-btn" aria-describedby="tip-staff" aria-label="Staff">
+                      <img src="./assets/badges/badge-staff.png" alt="" class="badge-img" aria-hidden="true">
+                    </button>
+                    <span role="tooltip" id="tip-staff" class="badge-tip">Staff</span>
+                  </span>
+
+                  <!-- Badge 3: Verified Middleman (Fajka) -->
+                  <span class="badge-item">
+                    <button type="button" class="badge-btn" aria-describedby="tip-verified" aria-label="Verified Middleman">
+                      <img src="./assets/badges/badge-verified.png" alt="" class="badge-img" aria-hidden="true">
+                    </button>
+                    <span role="tooltip" id="tip-verified" class="badge-tip">Verified Middleman</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="activity-box" id="owner-activity">
+                <span id="owner-activity-text"></span>
+              </div>
+
+              <p class="card-bio">
+                Owner of <strong>Trust Bridge</strong>. Always verify my numerical ID (<code>1514199848964980797</code>) before any deal. Never DMing first.
+              </p>
+
+              <a href="https://discord.com/users/1514199848964980797" target="_blank" rel="noopener" class="btn-message-me">
+                <img src="./assets/icons/message-white.png" alt="" class="msg-discord-icon" aria-hidden="true">
+                <span>Message Me</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <hr class="silver-divider" aria-hidden="true">
+
+      <!-- HOW ESCROW WORKS: Visual 4-Step Pipeline (Kinetic Object Story) -->
+      <section class="section-block" id="how-it-works">
+        <span class="eyebrow">02 / ESCROW PROTOCOL</span>
+        <h2>How Escrow Works</h2>
+        <div class="flow-grid">
+          <div class="flow-pulse-track" aria-hidden="true">
+            <svg class="kinetic-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12L3 4l3.5 8L3 20l19-8z"/>
+              <path d="M6.5 12H22"/>
+            </svg>
+            <svg class="kinetic-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3L4 7.5v9L12 21l8-4.5v-9L12 3z" fill="var(--bg-canvas)"/>
+              <path d="M4 7.5L12 12l8-4.5"/>
+              <path d="M12 12v9"/>
+            </svg>
+            <svg class="kinetic-payout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" fill="var(--bg-canvas)"/>
+              <path d="M12 7v10M14.5 9.5a2 2 0 0 0-2.5-1.5c-1.4 0-2.2.8-2.2 1.8 0 2.2 4.7 1.2 4.7 3.7 0 1-.9 1.9-2.5 1.9a2.3 2.3 0 0 1-2.5-1.4"/>
+            </svg>
+          </div>
+          <div class="flow-step flow-step--1">
+            <div class="flow-head">
+              <span class="flow-icon" aria-hidden="true">
+                <svg class="dock-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3">
+                  <circle cx="12" cy="12" r="9"/>
+                </svg>
+                <svg class="dock-plane" style="position:absolute;inset:0;margin:auto;opacity:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12L3 4l3.5 8L3 20l19-8z"/>
+                  <path d="M6.5 12H22"/>
+                </svg>
+              </span>
+              <span class="flow-num">STEP 01</span>
+            </div>
+            <h3>Buyer Sends Crypto</h3>
+            <p>Buyer deposits BTC, USDC, XMR, LTC, or ETH into the assigned Middleman's escrow wallet.</p>
+          </div>
+
+          <div class="flow-step flow-step--2">
+            <div class="flow-head">
+              <span class="flow-icon" aria-hidden="true">
+                <span class="step-ring"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.5L4.5 5.8v5.5c0 4.9 3.2 9.4 7.5 10.7 4.3-1.3 7.5-5.8 7.5-10.7V5.8L12 2.5z"/>
+                  <rect x="9.5" y="11" width="5" height="4" rx="1"/>
+                  <path class="lock-shackle" d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>
+                </svg>
+              </span>
+              <span class="flow-num">STEP 02</span>
+            </div>
+            <h3>Held Safely by MM</h3>
+            <p>Funds remain securely locked inside a private ticket until on-chain confirmation completes.</p>
+          </div>
+
+          <div class="flow-step flow-step--3">
+            <div class="flow-head">
+              <span class="flow-icon" aria-hidden="true">
+                <svg class="swap-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="swap-up" d="M7 16V4m0 0L3.5 7.5M7 4l3.5 3.5"/>
+                  <path class="swap-down" d="M17 8v12m0 0l3.5-3.5M17 20l-3.5-3.5"/>
+                </svg>
+              </span>
+              <span class="flow-num">STEP 03</span>
+            </div>
+            <h3>Seller Delivers Item</h3>
+            <p>Seller transfers the gaming account, skins, or digital asset while funds stay protected.</p>
+          </div>
+
+          <div class="flow-step flow-step--4">
+            <div class="flow-head">
+              <span class="flow-icon" aria-hidden="true">
+                <span class="step-ring"></span>
+                <svg class="step-burst" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <line x1="18" y1="2" x2="18" y2="6"/>
+                  <line x1="18" y1="30" x2="18" y2="34"/>
+                  <line x1="2" y1="18" x2="6" y2="18"/>
+                  <line x1="30" y1="18" x2="34" y2="18"/>
+                  <line x1="6.7" y1="6.7" x2="9.5" y2="9.5"/>
+                  <line x1="26.5" y1="26.5" x2="29.3" y2="29.3"/>
+                  <line x1="29.3" y1="6.7" x2="26.5" y2="9.5"/>
+                  <line x1="9.5" y1="26.5" x2="6.7" y2="29.3"/>
+                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path class="check-draw" d="M8.5 12.3l2.3 2.3 4.8-5"/>
+                </svg>
+              </span>
+              <span class="flow-num">STEP 04</span>
+            </div>
+            <h3>MM Releases Payout</h3>
+            <p>Buyer confirms full access, the Middleman pays out the seller, and both log a vouch.</p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="silver-divider" aria-hidden="true">
+
+      <!-- STAFF VERIFIER & ROSTER (Borderless text + input border only) -->
+      <section class="section-block" id="verify">
+        <span class="eyebrow">03 / ANTI-SCAM PROTECTION</span>
+        <h2>Verify Official Staff ID</h2>
+        <p class="about-copy">Scammers clone names and avatars. Paste any Discord User ID below to verify whether you are speaking to an official Trust Bridge Middleman.</p>
+
+        <div class="verify-grid">
+          <div class="staff-list">
+            <div class="staff-item">
+              <div class="staff-info">
+                <strong>@phidelio — Head Middleman / Founder</strong>
+                <code id="staff-id-1">1514199848964980797</code>
+              </div>
+              <span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="staff-id-1" aria-label="Copy phidelio User ID">
+                  <span class="icon-copy" aria-hidden="true">Copy ID</span>
+                  <span class="icon-check" aria-hidden="true">✓</span>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+
+            <div class="staff-item">
+              <div class="staff-info">
+                <strong>@.whiteshift. — Senior Middleman</strong>
+                <code id="staff-id-2">1566070633681391696</code>
+              </div>
+              <span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="staff-id-2" aria-label="Copy whiteshift User ID">
+                  <span class="icon-copy" aria-hidden="true">Copy ID</span>
+                  <span class="icon-check" aria-hidden="true">✓</span>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+          </div>
+
+          <form class="checker-form" id="staff-checker-form">
+            <label for="staff-id-input">Paste Discord User ID to Check</label>
+            <div class="input-group">
+              <input id="staff-id-input" type="text" placeholder="e.g. 1514199848964980797" autocomplete="off">
+              <button type="submit" class="btn-white">Verify</button>
+            </div>
+            <div id="verify-status-box" class="verify-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+
+      <hr class="silver-divider" aria-hidden="true">
+
+      <!-- ESCROW FEE STRUCTURE (Simple borderless white text + grey headings) -->
+      <section class="section-block" id="fees">
+        <span class="eyebrow">04 / TRANSPARENT RATES</span>
+        <h2>Escrow Fee Structure</h2>
+        <div tabindex="0" role="region" aria-labelledby="fee-table-caption" class="table-wrapper">
+          <table>
+            <caption id="fee-table-caption">Trust Bridge Fee Structure</caption>
+            <thead>
+              <tr>
+                <th>Deal Value</th>
+                <th>Escrow Fee</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>€0 – €20</th>
+                <td>FREE (€0.00)</td>
+                <td>Community trust builder (tips appreciated)</td>
+              </tr>
+              <tr>
+                <th>€21 – €100</th>
+                <td>€5.00 Flat</td>
+                <td>Fast escrow for smaller trades</td>
+              </tr>
+              <tr>
+                <th>€101 – €500</th>
+                <td>4.0%</td>
+                <td>Game accounts, skins &amp; digital goods</td>
+              </tr>
+              <tr>
+                <th>€501 – €1,500</th>
+                <td>3.0%</td>
+                <td>High-tier inventories &amp; bulk deals</td>
+              </tr>
+              <tr>
+                <th>€1,500+</th>
+                <td>2.0% VIP</td>
+                <td>Priority multi-sig clearance</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <hr class="silver-divider" aria-hidden="true">
+
+      <!-- FAQ (Pure text only, no borders or backgrounds) -->
+      <section class="section-block" id="faq" aria-labelledby="faq-heading">
+        <span class="eyebrow">05 / FAQ</span>
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>How do I make sure I am not talking to a fake Middleman?</summary>
+            <div class="faq-body">Real Trust Bridge staff never message you first in DMs. Always trade inside a private ticket on our Discord and confirm the user's numerical ID using the verifier above.</div>
+          </details>
+          <details>
+            <summary>Which payment methods are supported?</summary>
+            <div class="faq-body">Non-reversible cryptocurrencies (BTC, USDC, XMR, LTC, and ETH) are our standard settlement rail to prevent bank or PayPal chargeback fraud.</div>
+          </details>
+          <details>
+            <summary>What does $4,500 Verified Collateral mean?</summary>
+            <div class="faq-body">Our leadership and official middlemen back the platform with locked reserve funds so every transaction is protected by real accountability.</div>
+          </details>
+          <details>
+            <summary>Who pays the escrow fee?</summary>
+            <div class="faq-body">The fee can be paid by the buyer, the seller, or split 50/50. Both parties agree on the split inside the private ticket before any funds are locked.</div>
+          </details>
+          <details>
+            <summary>How long does a typical escrow transaction take?</summary>
+            <div class="faq-body">Most transactions are completed within 5 to 15 minutes from ticket creation, depending on blockchain confirmation speed and asset inspection.</div>
+          </details>
+          <details>
+            <summary>What happens if a trade is cancelled or disputed?</summary>
+            <div class="faq-body">If a deal is cancelled before the seller delivers any assets, locked funds are refunded directly to the buyer minus standard blockchain gas fees. Disputes are reviewed impartially using full screen-recording proof.</div>
+          </details>
+          <details>
+            <summary>What items or services are strictly prohibited?</summary>
+            <div class="faq-body">We strictly decline escrow for stolen credit cards, bank logs, malware, RATs, or illegally obtained personal data. Violators are permanently banned and blacklisted.</div>
+          </details>
+          <details>
+            <summary>How do I leave a vouch after my deal is completed?</summary>
+            <div class="faq-body">After the middleman releases the payout, run the /vouch command with our official Trust Bridge bot to record your rating and deal value.</div>
+          </details>
+        </div>
+      </section>
+
+      <hr class="silver-divider" aria-hidden="true">
+
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <strong>Trust Bridge</strong>
+          <span>·</span>
+          <span>Never go first again.</span>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#how-it-works">How It Works</a>
+          <a href="#verify">Verify Staff</a>
+          <a href="#fees">Rates</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://discord.gg/cZ3mmbVUas" target="_blank" rel="noopener">Discord</a>
+        </nav>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

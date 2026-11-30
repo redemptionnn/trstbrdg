@@ -1,0 +1,26 @@
+// =========================================================================
+// CONFIG & SHARED ENVIRONMENT
+// =========================================================================
+(function initConfig() {
+  const DISCORD_INVITE_CODE = "cZ3mmbVUas";
+  const OWNER_DISCORD_ID = "1514199848964980797";
+
+  const VERIFIED_STAFF = {
+    "1514199848964980797": "@phidelio — Head Middleman / Founder ($2,000 Collateral)",
+    "1566070633681391696": "@.whiteshift. — Senior Middleman ($1,000 Collateral)"
+  };
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const joinBtn = document.getElementById("hero-join-btn");
+  if (joinBtn && DISCORD_INVITE_CODE && DISCORD_INVITE_CODE !== "YOUR_INVITE_CODE") {
+    joinBtn.href = `https://discord.gg/${DISCORD_INVITE_CODE}`;
+  }
+
+  window.TB = {
+    DISCORD_INVITE_CODE,
+    OWNER_DISCORD_ID,
+    VERIFIED_STAFF,
+    reducedMotion
+  };
+})();

@@ -1,0 +1,104 @@
+/* Top Hero (No topbar, no logo) */
+.hero-top {
+  padding: 5.5rem 0 4rem;
+  text-align: center;
+}
+
+h1.hero-morph {
+  margin: 0 auto 1rem;
+  font-size: clamp(2.4rem, 5.2vw, 3.9rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  display: inline-grid;
+  place-items: center;
+  cursor: default;
+  user-select: none;
+}
+
+.morph-sizer {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.morph-active {
+  grid-area: 1 / 1;
+  transition: text-shadow 0.25s ease;
+}
+
+.hero-morph.is-decoding .morph-active {
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.28);
+}
+
+.hero-desc {
+  margin: 0 auto 2.1rem;
+  max-width: 58ch;
+  color: var(--fg-secondary);
+  font-size: 1.05rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Hero Crypto Coin PNG Strip (Subpixel GPU-composited wave, zero pixel-snap) */
+.crypto-rails {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.coin-slot {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+.coin-float {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transform: translate3d(0, 0, 0) rotateZ(0.03deg);
+}
+
+.coin-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+  opacity: 0.9;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.coin-slot:hover .coin-img {
+  opacity: 1;
+  transform: translate3d(0, -3px, 0) scale(1.18) rotateZ(-4deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coin-float {
+    animation: coin-float 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+  .coin-slot:nth-child(1) .coin-float { animation-delay: 0s; }
+  .coin-slot:nth-child(2) .coin-float { animation-delay: -0.56s; }
+  .coin-slot:nth-child(3) .coin-float { animation-delay: -1.12s; }
+  .coin-slot:nth-child(4) .coin-float { animation-delay: -1.68s; }
+  .coin-slot:nth-child(5) .coin-float { animation-delay: -2.24s; }
+}
+
+@keyframes coin-float {
+  0%, 100% { transform: translate3d(0, 4.5px, 0) rotateZ(0.05deg); }
+  50% { transform: translate3d(0, -4.5px, 0) rotateZ(-0.05deg); }
+}
