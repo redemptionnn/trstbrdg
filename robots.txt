@@ -38,4 +38,4 @@ Allow: /
 User-agent: DuckAssistBot
 Allow: /
 
-Sitemap: https://www.trstbrdg.live/sitemap.xml
+Sitemap: https://trstbrdg.live/sitemap.xml

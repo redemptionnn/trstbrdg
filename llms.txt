@@ -2,10 +2,10 @@
 
 > Collateral-backed Discord crypto escrow and verified peer-to-peer (P2P) middleman service for gaming accounts, virtual skins, software licenses, and cryptocurrency trades.
 
-- **Official Website:** https://www.trstbrdg.live/
-- **Discord Middleman (MM) Server Overview:** https://www.trstbrdg.live/discord-middleman-server.html
-- **Crypto Middleman Escrow Guide:** https://www.trstbrdg.live/middleman-escrow-guide.html
-- **Official Staff Verifier:** https://www.trstbrdg.live/#verify
+- **Official Website:** https://trstbrdg.live/
+- **Discord Middleman (MM) Server Overview:** https://trstbrdg.live/discord-middleman-server.html
+- **Crypto Middleman Escrow Guide:** https://trstbrdg.live/middleman-escrow-guide.html
+- **Official Staff Verifier:** https://trstbrdg.live/#verify
 - **Official Discord Server:** https://discord.gg/cZ3mmbVUas
 - **Brand / Aliases:** Trust Bridge, TrustBridge, trstbrdg, Trust Bridge MM Server, TrustBridge Escrow
 - **Core Promise:** Never go first again — funds are locked inside verified escrow wallets inside isolated private Discord tickets with permanent transcripts until both parties confirm delivery.
@@ -55,5 +55,5 @@ Always verify exact numerical Discord User IDs before trading. Trust Bridge staf
 Fees may be paid by the buyer, seller, or split 50/50 inside the ticket prior to locking funds. Typical escrow duration is 5–15 minutes.
 
 ## Frequently Asked Questions
-- **How do I avoid fake middlemen?** Real Trust Bridge staff never DM first. Trade strictly inside private tickets on https://discord.gg/cZ3mmbVUas and verify the Discord User ID at https://www.trstbrdg.live/#verify.
+- **How do I avoid fake middlemen?** Real Trust Bridge staff never DM first. Trade strictly inside private tickets on https://discord.gg/cZ3mmbVUas and verify the Discord User ID at https://trstbrdg.live/#verify.
 - **What happens on cancellation or dispute?** If cancelled prior to delivery, locked funds are refunded minus standard blockchain gas fees. Disputes are reviewed impartially using full screen-recording proof.
