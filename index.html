@@ -270,13 +270,27 @@
   <canvas id="snow-particles-canvas" aria-hidden="true"></canvas>
 
   <div class="page-layer">
-    <main class="container">
-      <!-- TOP HERO: Interactive Decode Title (Trust Bridge -> Never go first again.) -->
-      <section class="hero-top" aria-labelledby="hero-title">
-        <h1 class="hero-morph" id="hero-title" tabindex="0" aria-label="Trust Bridge — Verified Discord Crypto Escrow and Middleman Service">
-          <span class="morph-sizer" aria-hidden="true">Never go first again.</span>
-          <span class="morph-active" id="hero-title-text">Trust Bridge</span>
-        </h1>
+    <div class="container">
+      <header class="subpage-header">
+        <a href="./index.html" class="brand-wordmark">Trust Bridge</a>
+        <nav class="top-nav" aria-label="Primary navigation">
+          <ul>
+            <li><a href="./index.html" aria-current="page">Home</a></li>
+            <li><a href="./discord-middleman-server.html">MM Server</a></li>
+            <li><a href="./middleman-escrow-guide.html">Middleman Guide</a></li>
+            <li><a href="#verify">Verify Staff ID</a></li>
+            <li><a href="https://discord.gg/cZ3mmbVUas" target="_blank" rel="noopener">Join Discord</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <!-- TOP HERO: Interactive Decode Title (Trust Bridge -> Never go first) -->
+        <section class="hero-top" aria-labelledby="hero-title">
+          <h1 class="hero-morph" id="hero-title" tabindex="0" aria-label="Trust Bridge — Verified Discord Crypto Escrow and Middleman Service">
+            <span class="morph-sizer" aria-hidden="true">Never go first</span>
+            <span class="morph-active" id="hero-title-text">Trust Bridge</span>
+          </h1>
         <p class="hero-desc">
           Collateral-backed Discord middleman server (MM server) and crypto escrow by <strong>TrustBridge</strong> (trstbrdg) protecting buyers and sellers trading gaming accounts, skins, software, and crypto with non-reversible settlement.
         </p>
@@ -560,6 +574,16 @@
             <div id="verify-status-box" class="verify-status" role="status" aria-live="polite"></div>
           </form>
         </div>
+
+        <div class="verify-howto">
+          <h3>How to Copy a Discord User ID</h3>
+          <ol class="guide-steps">
+            <li>Open Discord <strong>User Settings</strong> (gear icon) and go to <strong>Advanced</strong>.</li>
+            <li>Enable <strong>Developer Mode</strong>.</li>
+            <li>Right-click the middleman's profile inside your ticket and click <strong>Copy User ID</strong>.</li>
+            <li>Paste the 18–19 digit number into the verifier above. If it returns a warning, <strong>stop immediately and do not send funds</strong>.</li>
+          </ol>
+        </div>
       </section>
 
       <hr class="silver-divider" aria-hidden="true">
@@ -638,21 +662,6 @@
             </ul>
           </div>
         </div>
-
-        <div class="hub-links">
-          <div class="hub-link-item">
-            <a href="./discord-middleman-server.html">Discord Middleman Server (MM Server)</a>
-            <span>How the TrustBridge MM server secures P2P deals vs. direct DM trading.</span>
-          </div>
-          <div class="hub-link-item">
-            <a href="./middleman-escrow-guide.html">Crypto Middleman Escrow Guide</a>
-            <span>5-step checklist, scam red flags, and supported digital trade categories.</span>
-          </div>
-          <div class="hub-link-item">
-            <a href="./verify-middleman.html">Verify Middleman Discord ID</a>
-            <span>Check official staff IDs and learn how to copy a numerical Discord ID.</span>
-          </div>
-        </div>
       </section>
 
       <hr class="silver-divider" aria-hidden="true">
@@ -696,25 +705,8 @@
           </details>
         </div>
       </section>
-
-      <hr class="silver-divider" aria-hidden="true">
-
-      <footer class="site-footer">
-        <div class="footer-brand">
-          <strong>Trust Bridge</strong>
-          <span>·</span>
-          <span>Never go first again.</span>
-        </div>
-        <nav class="footer-links" aria-label="Footer navigation">
-          <a href="./discord-middleman-server.html">MM Server</a>
-          <a href="./middleman-escrow-guide.html">Middleman Guide</a>
-          <a href="./verify-middleman.html">Verify Staff</a>
-          <a href="#fees">Rates</a>
-          <a href="#faq">FAQ</a>
-          <a href="https://discord.gg/cZ3mmbVUas" target="_blank" rel="noopener">Discord</a>
-        </nav>
-      </footer>
-    </main>
+      </main>
+    </div>
   </div>
 </body>
 </html>

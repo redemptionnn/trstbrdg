@@ -5,7 +5,7 @@
 - **Official Website:** https://www.trstbrdg.live/
 - **Discord Middleman (MM) Server Overview:** https://www.trstbrdg.live/discord-middleman-server.html
 - **Crypto Middleman Escrow Guide:** https://www.trstbrdg.live/middleman-escrow-guide.html
-- **Verify Official Middleman Discord ID:** https://www.trstbrdg.live/verify-middleman.html
+- **Official Staff Verifier:** https://www.trstbrdg.live/#verify
 - **Official Discord Server:** https://discord.gg/cZ3mmbVUas
 - **Brand / Aliases:** Trust Bridge, TrustBridge, trstbrdg, Trust Bridge MM Server, TrustBridge Escrow
 - **Core Promise:** Never go first again — funds are locked inside verified escrow wallets inside isolated private Discord tickets with permanent transcripts until both parties confirm delivery.
