@@ -17,15 +17,15 @@
     const cy = 24;
 
     const halo = octx.createRadialGradient(cx, cy, 1, cx, cy, 22);
-    halo.addColorStop(0, "rgba(255, 255, 255, 0.18)");
-    halo.addColorStop(0.55, "rgba(220, 230, 245, 0.04)");
+    halo.addColorStop(0, "rgba(255, 255, 255, 0.21)");
+    halo.addColorStop(0.55, "rgba(220, 230, 245, 0.05)");
     halo.addColorStop(1, "rgba(255, 255, 255, 0)");
     octx.fillStyle = halo;
     octx.fillRect(0, 0, 48, 48);
 
     octx.save();
     octx.translate(cx, cy);
-    octx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+    octx.strokeStyle = "rgba(255, 255, 255, 0.93)";
     octx.lineCap = "round";
     octx.lineJoin = "round";
 
@@ -126,7 +126,7 @@
         phase: Math.random() * Math.PI * 2,
         angle: Math.random() * Math.PI * 2,
         spin: (Math.random() - 0.5) * 0.9,
-        alpha: 0.16 + z * 0.28,
+        alpha: 0.25 + z * 0.38,
         sprite: sprites[i % sprites.length]
       };
     });

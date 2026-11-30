@@ -8,9 +8,9 @@
   if (!heroTitle || !heroTextEl) return;
 
   const PRIMARY = "Trust Bridge";
-  const SECONDARY = "Never go first";
+  const SECONDARY = "Never go first again.";
   const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&*+/<>";
-  const AUTO_INTERVAL_MS = 15000;
+  const AUTO_INTERVAL_MS = 8000;
   const HOLD_SECONDARY_MS = 3000;
 
   let animId = null;
