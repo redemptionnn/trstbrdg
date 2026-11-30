@@ -1,5 +1,5 @@
 // =========================================================================
-// HERO TITLE CYBER SCRAMBLE / DECODE ANIMATION + AUTO-CYCLE (15s / 3s)
+// HERO TITLE CYBER SCRAMBLE / DECODE ANIMATION (Auto-cycle 8s / 3s only)
 // =========================================================================
 (function initHeroDecode() {
   const { reducedMotion } = window.TB;
@@ -17,7 +17,6 @@
   let currentTarget = PRIMARY;
   let cycleTimer = null;
   let revertTimer = null;
-  let userHolding = false;
 
   function decodeTo(target) {
     if (currentTarget === target) return;
@@ -73,49 +72,21 @@
 
   function scheduleNextCycle() {
     clearAutoTimers();
-    if (document.hidden || userHolding) return;
+    if (document.hidden) return;
     cycleTimer = setTimeout(() => {
-      if (document.hidden || userHolding) return;
+      if (document.hidden) return;
       decodeTo(SECONDARY);
       revertTimer = setTimeout(() => {
-        if (!userHolding) decodeTo(PRIMARY);
+        decodeTo(PRIMARY);
         scheduleNextCycle();
       }, HOLD_SECONDARY_MS);
     }, AUTO_INTERVAL_MS);
   }
 
-  heroTitle.addEventListener("pointerenter", () => {
-    userHolding = true;
-    clearAutoTimers();
-    decodeTo(SECONDARY);
-  });
-
-  heroTitle.addEventListener("pointerleave", () => {
-    userHolding = false;
-    decodeTo(PRIMARY);
-    scheduleNextCycle();
-  });
-
-  heroTitle.addEventListener("focus", () => {
-    userHolding = true;
-    clearAutoTimers();
-    decodeTo(SECONDARY);
-  });
-
-  heroTitle.addEventListener("blur", () => {
-    userHolding = false;
-    decodeTo(PRIMARY);
-    scheduleNextCycle();
-  });
-
-  heroTitle.addEventListener("click", () => {
-    decodeTo(currentTarget === PRIMARY ? SECONDARY : PRIMARY);
-  });
-
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       clearAutoTimers();
-    } else if (!userHolding) {
+    } else {
       decodeTo(PRIMARY);
       scheduleNextCycle();
     }
