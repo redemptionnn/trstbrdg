@@ -176,6 +176,37 @@ tbody th { font-weight: 700; }
   td:nth-child(3)::before { content: "Notes: "; color: var(--fg-muted); font-family: var(--font-mono); font-size: 0.8rem; }
 }
 
+/* Supported Trades & Coverage — Borderless 2-column GEO/SEO grid */
+.coverage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.25rem 3rem;
+  margin-top: 1.5rem;
+}
+
+.coverage-col h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--fg-primary);
+  letter-spacing: -0.01em;
+}
+
+.coverage-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  color: var(--fg-secondary);
+  font-size: 0.92rem;
+}
+
+.coverage-list strong {
+  color: var(--fg-primary);
+  font-weight: 600;
+}
+
 /* FAQ Accordion — Pure text only, zero border/grey box */
 .faq-list { display: flex; flex-direction: column; gap: 0.75rem; }
 

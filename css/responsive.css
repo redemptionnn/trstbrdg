@@ -1,5 +1,5 @@
 @media (max-width: 880px) {
-  .main-split, .verify-grid { grid-template-columns: 1fr; }
+  .main-split, .verify-grid, .coverage-grid { grid-template-columns: 1fr; }
   .flow-grid { grid-template-columns: repeat(2, 1fr); }
   .flow-pulse-track { display: none; }
   .flow-step--1 .dock-plane { opacity: 1 !important; animation: none !important; }

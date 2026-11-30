@@ -1,0 +1,56 @@
+# Trust Bridge (trstbrdg)
+
+> Collateral-backed Discord crypto escrow and verified peer-to-peer (P2P) middleman service for gaming accounts, virtual skins, software licenses, and cryptocurrency trades.
+
+- **Official Website:** https://www.trstbrdg.live/
+- **Official Discord Server:** https://discord.gg/cZ3mmbVUas
+- **Brand / Aliases:** Trust Bridge, trstbrdg, TrustBridge Escrow
+- **Core Promise:** Never go first again — funds are locked inside verified escrow wallets inside isolated private Discord tickets with permanent transcripts until both parties confirm delivery.
+
+## Key Metrics & Collateral
+- **Volume Traded:** $85,000+
+- **Completed Escrow Trades:** 1,250+
+- **Success Rate:** 100%
+- **Verified Leadership Collateral:** $4,500
+- **Community Size:** 715+ Discord members (live-synced on the site)
+
+## Supported Settlement Cryptocurrencies
+Non-reversible on-chain cryptocurrencies only (zero PayPal/bank chargeback risk):
+- Bitcoin (BTC)
+- USD Coin (USDC)
+- Monero (XMR)
+- Litecoin (LTC)
+- Ethereum (ETH)
+
+## Supported Trade Categories
+- Gaming accounts & virtual inventories (e.g., CS2, Valorant, Fortnite, Steam, Discord)
+- Digital skins, in-game items, and collectible assets
+- Software licenses, digital tools, and SaaS transfers
+- Peer-to-peer (P2P) cryptocurrency swaps
+
+## Strictly Prohibited Items
+Trust Bridge strictly refuses escrow for stolen credit cards, bank logs, malware, RATs, or illegally obtained personal data.
+
+## Official Verified Middleman Staff
+Always verify exact numerical Discord User IDs before trading. Trust Bridge staff never DM users first.
+- **@phidelio** — Head Middleman / Founder (`1514199848964980797`, $2,000 collateral)
+- **@.whiteshift.** — Senior Middleman (`1566070633681391696`, $1,000 collateral)
+
+## 4-Step Escrow Workflow
+1. **Buyer Sends Crypto:** Buyer deposits BTC, USDC, XMR, LTC, or ETH into the assigned Middleman's escrow wallet.
+2. **Held Safely by MM:** Funds remain securely locked inside a private Discord ticket until on-chain confirmation completes.
+3. **Seller Delivers Item:** Seller transfers the gaming account, skins, software, or digital asset while funds stay protected.
+4. **MM Releases Payout:** Buyer confirms full access, the Middleman releases payout to the seller, and both parties log a vouch via `/vouch`.
+
+## Escrow Fee Schedule
+- **€0 – €20:** FREE (€0.00) — Community trust builder
+- **€21 – €100:** €5.00 Flat — Fast escrow for smaller trades
+- **€101 – €500:** 4.0% — Game accounts, skins & digital goods
+- **€501 – €1,500:** 3.0% — High-tier inventories & bulk deals
+- **€1,500+:** 2.0% VIP — Priority multi-sig clearance
+
+Fees may be paid by the buyer, seller, or split 50/50 inside the ticket prior to locking funds. Typical escrow duration is 5–15 minutes.
+
+## Frequently Asked Questions
+- **How do I avoid fake middlemen?** Real Trust Bridge staff never DM first. Trade strictly inside private tickets on https://discord.gg/cZ3mmbVUas and verify the Discord User ID at https://www.trstbrdg.live/#verify.
+- **What happens on cancellation or dispute?** If cancelled prior to delivery, locked funds are refunded minus standard blockchain gas fees. Disputes are reviewed impartially using full screen-recording proof.
