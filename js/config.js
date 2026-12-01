@@ -6,8 +6,8 @@
   const OWNER_DISCORD_ID = "1514199848964980797";
 
   const VERIFIED_STAFF = {
-    "1514199848964980797": "@phidelio — Head Middleman / Founder ($2,000 Collateral)",
-    "1566070633681391696": "@.whiteshift. — Senior Middleman ($1,000 Collateral)"
+    "1514199848964980797": "@phidelio - Head Middleman / Founder ($2,000 Collateral)",
+    "1566070633681391696": "@.whiteshift. - Senior Middleman ($1,000 Collateral)"
   };
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");

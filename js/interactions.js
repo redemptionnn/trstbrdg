@@ -130,14 +130,14 @@
         box.classList.add("ok");
         box.innerHTML = `
           <div class="verify-notice verify-notice--ok">
-            <div class="verify-notice-head">${ICON_CHECK}<span>Verified Official Staff — ${escHtml(VERIFIED_STAFF[val])}</span></div>
+            <div class="verify-notice-head">${ICON_CHECK}<span>Verified Official Staff - ${escHtml(VERIFIED_STAFF[val])}</span></div>
             <p class="verify-notice-meta">Matched Discord ID: <code>${escHtml(val)}</code> · Trade inside an official server ticket only.</p>
           </div>`;
       } else {
         box.classList.add("bad");
         box.innerHTML = `
           <div class="verify-notice verify-notice--bad">
-            <div class="verify-notice-head">${ICON_ALERT}<span>Unverified ID — Do not send funds</span></div>
+            <div class="verify-notice-head">${ICON_ALERT}<span>Unverified ID - Do not send funds</span></div>
             <p class="verify-notice-meta">ID <code>${escHtml(val)}</code> is not on our official staff list. Real middlemen never DM first.</p>
           </div>`;
       }
