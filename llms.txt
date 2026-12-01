@@ -38,6 +38,7 @@ Trust Bridge strictly refuses escrow for stolen credit cards, bank logs, malware
 Always verify exact numerical Discord User IDs before trading. Trust Bridge staff never DM users first.
 - **@phidelio** — Head Middleman / Founder (`1514199848964980797`, $2,000 collateral)
 - **@.whiteshift.** — Senior Middleman (`1566070633681391696`, $1,000 collateral)
+- **@xchiarr** — Official Middleman (`1560316732831174720`, $500 collateral)
 
 ## 4-Step Escrow Workflow
 1. **Buyer Sends Crypto:** Buyer deposits BTC, USDC, XMR, LTC, or ETH into the assigned Middleman's escrow wallet.

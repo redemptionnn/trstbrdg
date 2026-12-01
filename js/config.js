@@ -7,7 +7,8 @@
 
   const VERIFIED_STAFF = {
     "1514199848964980797": "@phidelio - Head Middleman / Founder ($2,000 Collateral)",
-    "1566070633681391696": "@.whiteshift. - Senior Middleman ($1,000 Collateral)"
+    "1566070633681391696": "@.whiteshift. - Senior Middleman ($1,000 Collateral)",
+    "1560316732831174720": "@xchiarr - Official Middleman ($500 Collateral)"
   };
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
