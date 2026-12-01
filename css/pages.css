@@ -27,14 +27,27 @@
 }
 
 .top-nav a {
+  position: relative;
   font-weight: 700;
   color: var(--fg-secondary);
+  padding: 0.25rem 0;
   transition: color 0.15s ease;
 }
 
 .top-nav a:hover,
 .top-nav a[aria-current="page"] {
   color: var(--fg-primary);
+}
+
+.top-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-mint));
 }
 
 .article-hero {
@@ -69,7 +82,7 @@
 }
 
 .callout-line {
-  border-left: 2px solid var(--border-strong);
+  border-left: 2px solid var(--accent-cyan);
   padding: 0.25rem 0 0.25rem 1.15rem;
   margin: 1.5rem 0;
   max-width: 68ch;

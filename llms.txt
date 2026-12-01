@@ -3,8 +3,8 @@
 > Collateral-backed Discord crypto escrow and verified peer-to-peer (P2P) middleman service for gaming accounts, virtual skins, software licenses, and cryptocurrency trades.
 
 - **Official Website:** https://trstbrdg.live/
-- **Discord Middleman (MM) Server Overview:** https://trstbrdg.live/discord-middleman-server.html
-- **Crypto Middleman Escrow Guide:** https://trstbrdg.live/middleman-escrow-guide.html
+- **Discord Middleman (MM) Server Overview:** https://trstbrdg.live/info
+- **Crypto Middleman Escrow Guide:** https://trstbrdg.live/guide
 - **Official Staff Verifier:** https://trstbrdg.live/#verify
 - **Official Discord Server:** https://discord.gg/cZ3mmbVUas
 - **Brand / Aliases:** Trust Bridge, TrustBridge, trstbrdg, Trust Bridge MM Server, TrustBridge Escrow

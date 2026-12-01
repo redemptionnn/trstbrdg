@@ -1,7 +1,26 @@
 /* Top Hero */
 .hero-top {
+  position: relative;
   padding: 4.5rem 0 4rem;
   text-align: center;
+}
+
+.hero-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 100%);
+  height: 240px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(56, 189, 248, 0.1) 0%,
+    rgba(16, 185, 129, 0.05) 45%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: -1;
 }
 
 h1.hero-morph {
@@ -28,7 +47,7 @@ h1.hero-morph {
 }
 
 .hero-morph.is-decoding .morph-active {
-  text-shadow: 0 0 18px rgba(255, 255, 255, 0.28);
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.36);
 }
 
 .hero-desc {
@@ -36,6 +55,10 @@ h1.hero-morph {
   max-width: 58ch;
   color: var(--fg-secondary);
   font-size: 1.05rem;
+}
+
+.hero-desc strong {
+  color: var(--fg-primary);
 }
 
 .hero-cta-row {

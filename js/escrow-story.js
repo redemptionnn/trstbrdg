@@ -1,8 +1,8 @@
 // =========================================================================
-// HOW ESCROW WORKS — QUADRATIC BEZIER rAF PHYSICS ENGINE
+// HOW ESCROW WORKS — QUADRATIC BEZIER rAF PHYSICS ENGINE (Desktop + Mobile)
 // =========================================================================
 (function initEscrowStory() {
-  const { reducedMotion } = window.TB;
+  const reducedMotion = window.TB?.reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)");
   const section = document.getElementById("how-it-works");
   const track = section?.querySelector(".flow-pulse-track");
   const plane = section?.querySelector(".kinetic-plane");
@@ -20,19 +20,34 @@
 
   if (!section || !track || icons.length < 4) return;
 
-  let xs = [0, 260, 520, 780];
+  let pts = [
+    { x: 0, y: 0 },
+    { x: 260, y: 0 },
+    { x: 520, y: 0 },
+    { x: 780, y: 0 }
+  ];
   let storyRaf = null;
   let isVisible = true;
-  const CYCLE = 6400;
+  const ACTIVE_MS = 6400;
+  const PAUSE_MS = 4000;
+  const CYCLE = ACTIVE_MS + PAUSE_MS;
+
+  function isDesktopFlow() {
+    return window.innerWidth > 880;
+  }
 
   function measure() {
-    if (window.innerWidth <= 880) return;
     const baseRect = track.getBoundingClientRect();
     const centers = icons.map(el => {
       const r = el.getBoundingClientRect();
-      return (r.left + r.width * 0.5) - baseRect.left;
+      return {
+        x: (r.left + r.width * 0.5) - baseRect.left,
+        y: (r.top + r.height * 0.5) - baseRect.top
+      };
     });
-    if (centers[3] > centers[0]) xs = centers;
+    if (centers[3].x > centers[0].x || centers[3].y > centers[0].y) {
+      pts = centers;
+    }
   }
 
   if ("ResizeObserver" in window) {
@@ -45,33 +60,78 @@
     return 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, u)));
   }
 
-  function bezierQ(x0, y0, cx, cy, x1, y1, u) {
+  function controlPoint(a, b, arc) {
+    const dx = Math.abs(b.x - a.x);
+    const dy = Math.abs(b.y - a.y);
+    const mx = (a.x + b.x) * 0.5;
+    const my = (a.y + b.y) * 0.5;
+    // Horizontal flight arcs upward; vertical/stacked flight arcs gently rightward
+    if (dx >= dy) {
+      return { cx: mx, cy: my - arc };
+    }
+    return { cx: mx + arc, cy: my };
+  }
+
+  function bezierQ(a, b, arc, u) {
+    const { cx, cy } = controlPoint(a, b, arc);
     const omt = 1 - u;
-    const x = omt * omt * x0 + 2 * omt * u * cx + u * u * x1;
-    const y = omt * omt * y0 + 2 * omt * u * cy + u * u * y1;
-    const dxdt = 2 * omt * (cx - x0) + 2 * u * (x1 - cx);
-    const dydt = 2 * omt * (cy - y0) + 2 * u * (y1 - cy);
+    const x = omt * omt * a.x + 2 * omt * u * cx + u * u * b.x;
+    const y = omt * omt * a.y + 2 * omt * u * cy + u * u * b.y;
+    const dxdt = 2 * omt * (cx - a.x) + 2 * u * (b.x - cx);
+    const dydt = 2 * omt * (cy - a.y) + 2 * u * (b.y - cy);
     const deg = Math.atan2(dydt, dxdt) * (180 / Math.PI);
     return { x, y, deg };
   }
 
   function tickStory(now) {
-    if (reducedMotion.matches || window.innerWidth <= 880 || document.hidden || !isVisible) {
+    if (reducedMotion.matches || document.hidden || !isVisible || !isDesktopFlow()) {
       storyRaf = null;
       return;
     }
 
-    const t = (now % CYCLE) / CYCLE;
+    const elapsed = now % CYCLE;
+
+    // 4-second calm resting state after each completed cycle
+    if (elapsed >= ACTIVE_MS) {
+      const pauseElapsed = elapsed - ACTIVE_MS;
+      const keepDone = pauseElapsed < PAUSE_MS - 350;
+
+      plane.style.opacity = "1";
+      plane.style.transform = `translate3d(${pts[0].x.toFixed(2)}px, ${pts[0].y.toFixed(2)}px, 0) rotateZ(0deg) scale(1)`;
+      pkg.style.opacity = "0";
+      payout.style.opacity = "0";
+
+      icons[1].style.color = "";
+      icons[1].style.transform = "";
+      shackle.style.transform = "translate3d(0, -2.2px, 0)";
+      ring2.style.opacity = "0";
+
+      icons[2].style.color = "";
+      swapSvg.style.transform = "";
+      swapUp.style.transform = "";
+      swapDown.style.transform = "";
+
+      icons[3].style.color = keepDone ? "#34d399" : "";
+      icons[3].style.transform = "";
+      checkDraw.style.strokeDashoffset = keepDone ? "0" : "20";
+      ring4.style.opacity = "0";
+      burst4.style.opacity = "0";
+
+      storyRaf = requestAnimationFrame(tickStory);
+      return;
+    }
+
+    const t = elapsed / ACTIVE_MS;
 
     // 1) Paper Plane flight: Step 1 -> Step 2 (pure analytic Bezier arc)
     if (t < 0.04) {
       const u = ease(t / 0.04);
       plane.style.opacity = "1";
-      plane.style.transform = `translate3d(${xs[0]}px, ${(-2 * u).toFixed(2)}px, 0) rotateZ(${(-12 * u).toFixed(2)}deg) scale(${(1 + 0.08 * u).toFixed(3)})`;
+      plane.style.transform = `translate3d(${pts[0].x.toFixed(2)}px, ${(pts[0].y - 2 * u).toFixed(2)}px, 0) rotateZ(${(-12 * u).toFixed(2)}deg) scale(${(1 + 0.08 * u).toFixed(3)})`;
     } else if (t < 0.28) {
       const raw = (t - 0.04) / 0.24;
       const u = ease(raw);
-      const pos = bezierQ(xs[0], -2, (xs[0] + xs[1]) * 0.5, -28, xs[1], 1, u);
+      const pos = bezierQ({ x: pts[0].x, y: pts[0].y - 2 }, { x: pts[1].x, y: pts[1].y + 1 }, 26, u);
       const fadeOut = raw > 0.84 ? Math.max(0, 1 - (raw - 0.84) / 0.16) : 1;
       const sc = raw > 0.84 ? 1.05 - ((raw - 0.84) / 0.16) * 0.7 : 1.08 + Math.sin(raw * Math.PI) * 0.1;
       plane.style.opacity = fadeOut.toFixed(3);
@@ -79,7 +139,7 @@
     } else if (t >= 0.90) {
       const u = ease((t - 0.90) / 0.10);
       plane.style.opacity = u.toFixed(3);
-      plane.style.transform = `translate3d(${xs[0]}px, 0px, 0) rotateZ(0deg) scale(${(0.85 + 0.15 * u).toFixed(3)})`;
+      plane.style.transform = `translate3d(${pts[0].x.toFixed(2)}px, ${pts[0].y.toFixed(2)}px, 0) rotateZ(0deg) scale(${(0.85 + 0.15 * u).toFixed(3)})`;
     } else {
       plane.style.opacity = "0";
     }
@@ -110,7 +170,7 @@
     if (t >= 0.48 && t < 0.68) {
       const raw = (t - 0.48) / 0.20;
       const u = ease(raw);
-      const pos = bezierQ(xs[1], 0, (xs[1] + xs[2]) * 0.5, -24, xs[2], 0, u);
+      const pos = bezierQ(pts[1], pts[2], 24, u);
       const fade = raw < 0.15 ? raw / 0.15 : (raw > 0.85 ? (1 - raw) / 0.15 : 1);
       const tilt = Math.sin(raw * Math.PI * 2) * 9;
       pkg.style.opacity = Math.max(0, fade).toFixed(3);
@@ -139,7 +199,7 @@
     if (t >= 0.77 && t < 0.92) {
       const raw = (t - 0.77) / 0.15;
       const u = ease(raw);
-      const pos = bezierQ(xs[2], 0, (xs[2] + xs[3]) * 0.5, -22, xs[3], 0, u);
+      const pos = bezierQ(pts[2], pts[3], 22, u);
       const fade = raw < 0.15 ? raw / 0.15 : (raw > 0.85 ? (1 - raw) / 0.15 : 1);
       payout.style.opacity = Math.max(0, fade).toFixed(3);
       payout.style.transform = `translate3d(${pos.x.toFixed(2)}px, ${pos.y.toFixed(2)}px, 0) rotateZ(${(Math.sin(raw * Math.PI) * 14).toFixed(2)}deg) scale(${(0.95 + 0.18 * Math.sin(raw * Math.PI)).toFixed(3)})`;
@@ -152,7 +212,7 @@
       const raw = (t - 0.89) / 0.11;
       const drawU = ease(Math.min(1, raw * 1.4));
       const pop = Math.sin(raw * Math.PI) * 0.22;
-      icons[3].style.color = "#ffffff";
+      icons[3].style.color = "#34d399";
       icons[3].style.transform = `scale(${(1 + pop).toFixed(3)})`;
       checkDraw.style.strokeDashoffset = (20 * (1 - drawU)).toFixed(2);
       ring4.style.opacity = (Math.sin(raw * Math.PI) * 0.9).toFixed(3);
@@ -171,7 +231,7 @@
   }
 
   function startStory() {
-    if (!storyRaf && !reducedMotion.matches && window.innerWidth > 880 && !document.hidden && isVisible) {
+    if (!storyRaf && !reducedMotion.matches && !document.hidden && isVisible && isDesktopFlow()) {
       measure();
       storyRaf = requestAnimationFrame(tickStory);
     }

@@ -247,9 +247,9 @@
       <header class="subpage-header">
         <nav class="top-nav" aria-label="Primary navigation">
           <ul>
-            <li><a href="./index.html" aria-current="page">Home</a></li>
-            <li><a href="./discord-middleman-server.html">MM Server</a></li>
-            <li><a href="./middleman-escrow-guide.html">Middleman Guide</a></li>
+            <li><a href="./" aria-current="page">Home</a></li>
+            <li><a href="./info/">Info</a></li>
+            <li><a href="./guide/">Guide</a></li>
           </ul>
         </nav>
       </header>
@@ -262,7 +262,7 @@
             <span class="morph-active" id="hero-title-text">Trust Bridge</span>
           </h1>
         <p class="hero-desc">
-          Collateral-backed Discord middleman server (MM server) and crypto escrow by <strong>TrustBridge</strong> (trstbrdg) protecting buyers and sellers trading gaming accounts, skins, software, and crypto with non-reversible settlement.
+          Collateral-backed Discord middleman server and crypto escrow by <strong>TrustBridge</strong> protecting buyers and sellers trading gaming accounts, skins, software, and crypto with non-reversible settlement.
         </p>
         <div class="hero-cta-row">
           <a id="hero-join-btn" href="https://discord.gg/cZ3mmbVUas" class="btn-white" target="_blank" rel="noopener">
@@ -538,7 +538,7 @@
           <form class="checker-form" id="staff-checker-form">
             <label for="staff-id-input">Paste Discord User ID to Check</label>
             <div class="input-group">
-              <input id="staff-id-input" type="text" placeholder="e.g. 1514199848964980797" autocomplete="off">
+              <input id="staff-id-input" type="text" inputmode="numeric" placeholder="e.g. 1514199848964980797" autocomplete="off">
               <button type="submit" class="btn-white">Verify</button>
             </div>
             <div id="verify-status-box" class="verify-status" role="status" aria-live="polite"></div>
@@ -558,12 +558,37 @@
 
       <hr class="silver-divider" aria-hidden="true">
 
-      <!-- ESCROW FEE STRUCTURE (Simple borderless white text + grey headings) -->
+      <!-- ESCROW FEE STRUCTURE (Compact Calculator + Simple borderless table) -->
       <section class="section-block" id="fees" aria-labelledby="fees-heading">
         <span class="eyebrow">04 / TRANSPARENT RATES</span>
         <h2 id="fees-heading">Escrow Fee Structure</h2>
+
+        <div class="fee-calc" aria-label="Escrow fee calculator">
+          <div class="fee-calc-input-wrap">
+            <label class="fee-calc-label" for="fee-calc-amount">Deal Amount</label>
+            <div class="fee-input-box">
+              <span class="fee-currency" aria-hidden="true">€</span>
+              <input id="fee-calc-amount" type="number" min="0" step="1" value="250" inputmode="decimal" aria-label="Deal amount in euros">
+            </div>
+          </div>
+          <div class="fee-calc-results" aria-live="polite">
+            <span class="fee-res-item">
+              <span class="fee-res-key">Rate</span>
+              <span class="fee-res-val fee-res-val--accent" id="fee-calc-tier">4.0%</span>
+            </span>
+            <span class="fee-res-item">
+              <span class="fee-res-key">Fee</span>
+              <span class="fee-res-val" id="fee-calc-fee">€10.00</span>
+            </span>
+            <span class="fee-res-item">
+              <span class="fee-res-key">Net Payout</span>
+              <span class="fee-res-val fee-res-val--net" id="fee-calc-net">€240.00</span>
+            </span>
+          </div>
+        </div>
+
         <div tabindex="0" role="region" aria-labelledby="fee-table-caption" class="table-wrapper">
-          <table>
+          <table class="fee-table">
             <caption id="fee-table-caption">Trust Bridge Fee Structure</caption>
             <thead>
               <tr>
@@ -575,28 +600,28 @@
             <tbody>
               <tr>
                 <th>€0 – €20</th>
-                <td>FREE (€0.00)</td>
-                <td>Community trust builder (tips appreciated)</td>
+                <td data-label="Escrow Fee"><span class="fee-rate-badge">FREE (€0.00)</span></td>
+                <td data-label="Notes">Community trust builder (tips appreciated)</td>
               </tr>
               <tr>
                 <th>€21 – €100</th>
-                <td>€5.00 Flat</td>
-                <td>Fast escrow for smaller trades</td>
+                <td data-label="Escrow Fee"><span class="fee-rate-badge">€5.00 Flat</span></td>
+                <td data-label="Notes">Fast escrow for smaller trades</td>
               </tr>
               <tr>
                 <th>€101 – €500</th>
-                <td>4.0%</td>
-                <td>Game accounts, skins &amp; digital goods</td>
+                <td data-label="Escrow Fee"><span class="fee-rate-badge">4.0%</span></td>
+                <td data-label="Notes">Game accounts, skins &amp; digital goods</td>
               </tr>
               <tr>
                 <th>€501 – €1,500</th>
-                <td>3.0%</td>
-                <td>High-tier inventories &amp; bulk deals</td>
+                <td data-label="Escrow Fee"><span class="fee-rate-badge">3.0%</span></td>
+                <td data-label="Notes">High-tier inventories &amp; bulk deals</td>
               </tr>
               <tr>
                 <th>€1,500+</th>
-                <td>2.0% VIP</td>
-                <td>Priority multi-sig clearance</td>
+                <td data-label="Escrow Fee"><span class="fee-rate-badge">2.0% VIP</span></td>
+                <td data-label="Notes">Priority multi-sig clearance</td>
               </tr>
             </tbody>
           </table>
@@ -668,6 +693,16 @@
         </div>
       </section>
       </main>
+
+      <hr class="silver-divider" aria-hidden="true">
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <strong>Trust Bridge</strong>
+          <span aria-hidden="true">·</span>
+          <span class="footer-year">Est. 2026</span>
+        </div>
+        <div class="footer-note">Collateral-backed crypto escrow &amp; verified Discord middleman protocol.</div>
+      </footer>
     </div>
   </div>
 </body>

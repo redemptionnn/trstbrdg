@@ -111,14 +111,15 @@
   function spawnFlakes() {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const count = w < 640 ? 36 : 68;
+    const isMobile = w < 640;
+    const count = isMobile ? 20 : 68;
     flakes = Array.from({ length: count }, (_, i) => {
       const z = 0.35 + Math.random() * 0.65;
       return {
         x: Math.random() * w,
         y: Math.random() * h,
         z,
-        size: 10 + z * 12,
+        size: (isMobile ? 8 : 10) + z * (isMobile ? 10 : 12),
         speedY: 18 + z * 28,
         driftX: (Math.random() - 0.5) * 9,
         swayAmp: 7 + Math.random() * 14,
