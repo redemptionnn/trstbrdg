@@ -27,27 +27,18 @@
 }
 
 .top-nav a {
-  position: relative;
   font-weight: 700;
   color: var(--fg-secondary);
   padding: 0.25rem 0;
   transition: color 0.15s ease;
 }
 
-.top-nav a:hover,
-.top-nav a[aria-current="page"] {
+.top-nav a:hover {
   color: var(--fg-primary);
 }
 
-.top-nav a[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-mint));
+.top-nav a[aria-current="page"] {
+  color: var(--accent-cyan);
 }
 
 .article-hero {

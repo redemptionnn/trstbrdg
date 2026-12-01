@@ -87,8 +87,6 @@ h2 {
   transform-style: preserve-3d;
   contain: layout style;
   will-change: transform;
-  --mx: 50%;
-  --my: 50%;
 }
 
 /* GPU-composited Moving Silver Outline (rotates static gradient via transform: rotate) */
@@ -136,26 +134,6 @@ h2 {
       100% { transform: rotate3d(0, 0, 1, 360deg); }
     }
   }
-}
-
-/* Autonomous specular glass glare synced with Lissajous 3D motion */
-.discord-card-3d::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  pointer-events: none;
-  background: radial-gradient(
-    circle 240px at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.085),
-    transparent 75%
-  );
-  opacity: 1;
-  z-index: 4;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .discord-card-3d::after { opacity: 0; }
 }
 
 .card-banner {

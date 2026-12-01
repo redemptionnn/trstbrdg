@@ -11,8 +11,6 @@
 
     function resetCard() {
       card3d.style.transform = "rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
-      card3d.style.setProperty("--mx", "50%");
-      card3d.style.setProperty("--my", "50%");
     }
 
     function tick(now) {
@@ -33,8 +31,6 @@
       const ry = (px - 0.5) * 16;
 
       card3d.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`;
-      card3d.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-      card3d.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
 
       rafId = requestAnimationFrame(tick);
     }
