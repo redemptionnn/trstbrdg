@@ -86,7 +86,7 @@ h2 {
   box-shadow: 0 28px 65px rgba(0, 0, 0, 0.88);
   transform-style: preserve-3d;
   contain: layout style;
-  transition: transform 0.18s ease-out;
+  will-change: transform;
   --mx: 50%;
   --my: 50%;
 }
@@ -138,7 +138,7 @@ h2 {
   }
 }
 
-/* Specular glass glare tracking mouse */
+/* Autonomous specular glass glare synced with Lissajous 3D motion */
 .discord-card-3d::after {
   content: "";
   position: absolute;
@@ -147,14 +147,16 @@ h2 {
   pointer-events: none;
   background: radial-gradient(
     circle 240px at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.085),
     transparent 75%
   );
-  opacity: 0;
-  transition: opacity 0.25s ease;
+  opacity: 1;
   z-index: 4;
 }
-.discord-card-3d:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .discord-card-3d::after { opacity: 0; }
+}
 
 .card-banner {
   height: 108px;
