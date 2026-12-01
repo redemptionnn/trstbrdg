@@ -91,7 +91,7 @@
     });
   }
 
-  // 3. Staff Verification Checker (Rich Status Card)
+  // 3. Staff Verification Checker (Minimal callout style)
   function escHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -100,10 +100,10 @@
       .replace(/"/g, "&quot;");
   }
 
-  const ICON_SHIELD =
-    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`;
+  const ICON_CHECK =
+    `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
   const ICON_ALERT =
-    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`;
+    `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
 
   const checkerForm = document.getElementById("staff-checker-form");
   if (checkerForm) {
@@ -119,50 +119,26 @@
       if (!/^\d{15,21}$/.test(val)) {
         box.classList.add("warn");
         box.innerHTML = `
-          <div class="verify-card verify-card--warn">
-            <div class="verify-card-icon">${ICON_ALERT}</div>
-            <div class="verify-card-body">
-              <div class="verify-card-top">
-                <span class="verify-card-label">Invalid Discord ID Format</span>
-              </div>
-              <p class="verify-card-title">Paste the numeric 17–19 digit User ID</p>
-              <p class="verify-card-sub">Enable Discord Developer Mode, right-click the user, and choose <strong>Copy User ID</strong> — do not enter usernames.</p>
-            </div>
+          <div class="verify-notice verify-notice--warn">
+            <div class="verify-notice-head">${ICON_ALERT}<span>Invalid Discord ID format</span></div>
+            <p class="verify-notice-meta">Paste the 17–19 digit numerical User ID from Discord (Developer Mode → Copy User ID).</p>
           </div>`;
         return;
       }
 
       if (Object.hasOwn(VERIFIED_STAFF, val)) {
-        const entry = VERIFIED_STAFF[val];
-        const colMatch = entry.match(/\(([^)]+Collateral)\)/i);
-        const collateral = colMatch ? colMatch[1] : "Verified";
-        const roleLine = entry.replace(/\s*\([^)]+Collateral\)\s*/i, "").trim();
-
         box.classList.add("ok");
         box.innerHTML = `
-          <div class="verify-card verify-card--ok">
-            <div class="verify-card-icon">${ICON_SHIELD}</div>
-            <div class="verify-card-body">
-              <div class="verify-card-top">
-                <span class="verify-card-label">Official Verified Staff</span>
-                <span class="verify-pill">${escHtml(collateral)}</span>
-              </div>
-              <p class="verify-card-title">${escHtml(roleLine)}</p>
-              <p class="verify-card-sub">ID <code>${escHtml(val)}</code> matches an official Trust Bridge middleman. Always conduct trades inside an official server ticket.</p>
-            </div>
+          <div class="verify-notice verify-notice--ok">
+            <div class="verify-notice-head">${ICON_CHECK}<span>Verified Official Staff — ${escHtml(VERIFIED_STAFF[val])}</span></div>
+            <p class="verify-notice-meta">Matched Discord ID: <code>${escHtml(val)}</code> · Trade inside an official server ticket only.</p>
           </div>`;
       } else {
         box.classList.add("bad");
         box.innerHTML = `
-          <div class="verify-card verify-card--bad">
-            <div class="verify-card-icon">${ICON_ALERT}</div>
-            <div class="verify-card-body">
-              <div class="verify-card-top">
-                <span class="verify-card-label">Unverified ID — Do Not Send Funds</span>
-              </div>
-              <p class="verify-card-title">Not an official Trust Bridge Middleman</p>
-              <p class="verify-card-sub">ID <code>${escHtml(val)}</code> is not on our staff roster. Real middlemen never DM first — stop the trade immediately.</p>
-            </div>
+          <div class="verify-notice verify-notice--bad">
+            <div class="verify-notice-head">${ICON_ALERT}<span>Unverified ID — Do not send funds</span></div>
+            <p class="verify-notice-meta">ID <code>${escHtml(val)}</code> is not on our official staff list. Real middlemen never DM first.</p>
           </div>`;
       }
     });
