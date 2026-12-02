@@ -32,12 +32,9 @@
   const PAUSE_MS = 4000;
   const CYCLE = ACTIVE_MS + PAUSE_MS;
 
-  function isDesktopFlow() {
-    return window.innerWidth > 880;
-  }
-
   function measure() {
     const baseRect = track.getBoundingClientRect();
+    if (baseRect.width === 0 && baseRect.height === 0) return;
     const centers = icons.map(el => {
       const r = el.getBoundingClientRect();
       return {
@@ -65,11 +62,11 @@
     const dy = Math.abs(b.y - a.y);
     const mx = (a.x + b.x) * 0.5;
     const my = (a.y + b.y) * 0.5;
-    // Horizontal flight arcs upward; vertical/stacked flight arcs gently rightward
+    // Horizontal flight arcs upward; vertical mobile flight travels cleanly inside the left icon rail
     if (dx >= dy) {
       return { cx: mx, cy: my - arc };
     }
-    return { cx: mx + arc, cy: my };
+    return { cx: mx - 6, cy: my };
   }
 
   function bezierQ(a, b, arc, u) {
@@ -84,7 +81,7 @@
   }
 
   function tickStory(now) {
-    if (reducedMotion.matches || document.hidden || !isVisible || !isDesktopFlow()) {
+    if (reducedMotion.matches || document.hidden || !isVisible) {
       storyRaf = null;
       return;
     }
@@ -231,7 +228,7 @@
   }
 
   function startStory() {
-    if (!storyRaf && !reducedMotion.matches && !document.hidden && isVisible && isDesktopFlow()) {
+    if (!storyRaf && !reducedMotion.matches && !document.hidden && isVisible) {
       measure();
       storyRaf = requestAnimationFrame(tickStory);
     }

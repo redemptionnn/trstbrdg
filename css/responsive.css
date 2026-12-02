@@ -1,7 +1,6 @@
 @media (max-width: 880px) {
   .main-split, .verify-grid, .coverage-grid { grid-template-columns: 1fr; }
   .flow-grid { grid-template-columns: repeat(2, 1fr); }
-  .flow-pulse-track { display: none; }
 }
 
 @media (max-width: 640px) {
@@ -83,25 +82,31 @@
   }
 
   /* Variant A: Compact Horizontal Owner Card on Mobile */
+  .profile-stage {
+    padding: 0.45rem 0;
+  }
+
   .discord-card-3d {
-    max-width: 100%;
+    max-width: calc(100% - 14px);
+    margin-inline: auto;
   }
 
   .card-banner {
-    height: 18px;
+    height: 24px;
   }
 
   .card-dots {
-    top: 10px;
-    right: 10px;
-    width: 28px;
-    height: 28px;
+    top: 12px;
+    right: 12px;
+    width: 26px;
+    height: 26px;
+    font-size: 0.72rem;
   }
 
   .card-body {
-    padding: 0 1.05rem 1.05rem;
+    padding: 0.2rem 1rem 1.05rem;
     display: grid;
-    grid-template-columns: 56px 1fr;
+    grid-template-columns: 56px minmax(0, 1fr);
     column-gap: 0.85rem;
     align-items: center;
   }
@@ -135,6 +140,8 @@
   .name-row {
     grid-column: 2;
     grid-row: 1;
+    min-width: 0;
+    padding-right: 2.1rem;
   }
 
   .profile-name {
@@ -144,7 +151,9 @@
   .handle-row {
     grid-column: 2;
     grid-row: 2;
+    min-width: 0;
     margin: 0.15rem 0 0;
+    gap: 0.4rem 0.5rem;
   }
 
   .activity-box {
@@ -216,13 +225,24 @@
 
   .flow-step {
     position: relative;
+    padding-left: 2.75rem;
+  }
+
+  .flow-head {
+    margin-bottom: 0.25rem;
+  }
+
+  .flow-icon {
+    position: absolute;
+    left: 0;
+    top: -3px;
   }
 
   .flow-step::before {
     content: "";
     position: absolute;
     left: calc(-1.35rem - 5px);
-    top: 10px;
+    top: 8px;
     width: 8px;
     height: 8px;
     border-radius: 50%;

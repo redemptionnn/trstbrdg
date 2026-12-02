@@ -25,12 +25,15 @@
       const lx = Math.sin(t * 0.72 + Math.sin(t * 0.23) * 0.18);
       const ly = Math.sin(t * 1.44);
 
+      const isCompact = window.innerWidth <= 640;
+      const ampX = isCompact ? 16 : 28;
+      const ampY = isCompact ? 18 : 32;
       const px = 0.5 + 0.42 * lx;
       const py = 0.5 + 0.36 * ly;
-      const rx = (0.5 - py) * 28;
-      const ry = (px - 0.5) * 32;
+      const rx = (0.5 - py) * ampX;
+      const ry = (px - 0.5) * ampY;
 
-      card3d.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+      card3d.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`;
 
       rafId = requestAnimationFrame(tick);
     }

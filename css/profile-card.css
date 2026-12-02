@@ -85,7 +85,8 @@ h2 {
   overflow: visible;
   box-shadow: 0 28px 65px rgba(0, 0, 0, 0.88);
   transform-style: preserve-3d;
-  contain: layout style;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   will-change: transform;
 }
 
@@ -98,6 +99,7 @@ h2 {
     padding: 1.5px;
     overflow: hidden;
     pointer-events: none;
+    transform: translateZ(0);
     z-index: 5;
     -webkit-mask:
       linear-gradient(#fff 0 0) content-box,
