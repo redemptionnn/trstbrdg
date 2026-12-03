@@ -463,6 +463,12 @@ details:not([open])::details-content { block-size: 0; }
   gap: 0.5rem;
   flex-wrap: wrap;
 }
+.footer-logo {
+  height: 16px;
+  width: auto;
+  display: block;
+  opacity: 0.94;
+}
 .footer-brand strong {
   color: var(--fg-primary);
   font-weight: 700;

@@ -1,176 +1,158 @@
 // =========================================================================
-// REALISTIC CRYSTALLINE SNOWFLAKES (Subtle opacity, no bottom snowbank)
+// HI-RES MONOCHROME 3D CRYPTO COINS BACKGROUND (Extra-Smooth 60/120fps)
+// BTC, ETH, USDC, SOL, XMR — Pre-filtered offscreen mipmaps + Retina DPR
 // =========================================================================
-(function initSnowParticles() {
+(function initCryptoCoinsBackground() {
   const reducedMotion = window.TB?.reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)");
   const canvas = document.getElementById("snow-particles-canvas");
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
 
-  // Pre-render 4 distinct 6-branched crystalline snowflake sprites onto 48x48 offscreen canvases
-  function buildSnowflakeSprite(variant) {
+  const COIN_NAMES = ["btc", "eth", "usdc", "sol", "xmr"];
+  const scriptEl = document.currentScript;
+  const assetBase = scriptEl && scriptEl.src
+    ? new URL("../assets/coins/bg/", scriptEl.src).href
+    : "./assets/coins/bg/";
+
+  // Build two smooth mipmap sizes (96px and 160px) per coin with subtle rim halo
+  function buildCoinMipmap(img, dim) {
     const off = document.createElement("canvas");
-    off.width = 48;
-    off.height = 48;
+    off.width = dim;
+    off.height = dim;
     const octx = off.getContext("2d");
-    const cx = 24;
-    const cy = 24;
+    octx.imageSmoothingEnabled = true;
+    octx.imageSmoothingQuality = "high";
 
-    const halo = octx.createRadialGradient(cx, cy, 1, cx, cy, 22);
-    halo.addColorStop(0, "rgba(255, 255, 255, 0.21)");
-    halo.addColorStop(0.55, "rgba(220, 230, 245, 0.05)");
+    const cx = dim * 0.5;
+    const cy = dim * 0.5;
+    const halo = octx.createRadialGradient(cx, cy, dim * 0.18, cx, cy, dim * 0.5);
+    halo.addColorStop(0, "rgba(255, 255, 255, 0.08)");
+    halo.addColorStop(0.68, "rgba(203, 213, 225, 0.025)");
     halo.addColorStop(1, "rgba(255, 255, 255, 0)");
     octx.fillStyle = halo;
-    octx.fillRect(0, 0, 48, 48);
+    octx.fillRect(0, 0, dim, dim);
 
-    octx.save();
-    octx.translate(cx, cy);
-    octx.strokeStyle = "rgba(255, 255, 255, 0.93)";
-    octx.lineCap = "round";
-    octx.lineJoin = "round";
-
-    for (let b = 0; b < 6; b++) {
-      octx.save();
-      octx.rotate((Math.PI / 3) * b);
-      octx.lineWidth = variant === 3 ? 1.65 : 1.4;
-
-      const armLen = variant === 3 ? 15 : 18.5;
-      octx.beginPath();
-      octx.moveTo(0, 0);
-      octx.lineTo(0, -armLen);
-      octx.stroke();
-
-      if (variant === 0 || variant === 1) {
-        octx.lineWidth = 1.15;
-        octx.beginPath();
-        octx.moveTo(0, -12.5);
-        octx.lineTo(-4.8, -16.5);
-        octx.moveTo(0, -12.5);
-        octx.lineTo(4.8, -16.5);
-        octx.moveTo(0, -7.2);
-        octx.lineTo(-3.4, -10.2);
-        octx.moveTo(0, -7.2);
-        octx.lineTo(3.4, -10.2);
-        octx.stroke();
-      }
-      if (variant === 1) {
-        octx.beginPath();
-        octx.moveTo(0, -5.5);
-        octx.lineTo(3, -3);
-        octx.stroke();
-      }
-      if (variant === 2) {
-        octx.lineWidth = 1.2;
-        octx.beginPath();
-        octx.moveTo(0, -11);
-        octx.lineTo(-5.2, -14.8);
-        octx.moveTo(0, -11);
-        octx.lineTo(5.2, -14.8);
-        octx.moveTo(-3.5, -6.1);
-        octx.lineTo(3.5, -6.1);
-        octx.stroke();
-      }
-      if (variant === 3) {
-        octx.lineWidth = 1.2;
-        octx.beginPath();
-        octx.moveTo(0, -9);
-        octx.lineTo(-3.6, -12.2);
-        octx.moveTo(0, -9);
-        octx.lineTo(3.6, -12.2);
-        octx.stroke();
-      }
-      octx.restore();
-    }
-
-    octx.beginPath();
-    octx.arc(0, 0, 1.6, 0, Math.PI * 2);
-    octx.fillStyle = "#ffffff";
-    octx.fill();
-    octx.restore();
-
+    const pad = Math.round(dim * 0.08);
+    octx.drawImage(img, pad, pad, dim - pad * 2, dim - pad * 2);
     return off;
   }
 
-  const sprites = [0, 1, 2, 3].map(buildSnowflakeSprite);
+  const sprites = new Array(COIN_NAMES.length).fill(null);
 
-  let flakes = [];
+  COIN_NAMES.forEach((name, idx) => {
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      const finalize = () => {
+        sprites[idx] = {
+          sm: buildCoinMipmap(img, 96),
+          lg: buildCoinMipmap(img, 160)
+        };
+        if (reducedMotion.matches) render(performance.now());
+      };
+      if (typeof img.decode === "function") {
+        img.decode().then(finalize).catch(finalize);
+      } else {
+        finalize();
+      }
+    };
+    img.src = `${assetBase}${name}.png`;
+  });
+
+  let coins = [];
   let rafId = null;
   let lastTime = performance.now();
-  let windOffset = 0;
+  let viewW = window.innerWidth;
+  let viewH = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let windTarget = 0;
+  let windCurrent = 0;
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    canvas.width = Math.floor(viewW * dpr);
+    canvas.height = Math.floor(viewH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    spawnFlakes();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    spawnCoins();
+    if (reducedMotion.matches) render(performance.now());
   }
 
-  function spawnFlakes() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    const isMobile = w < 640;
-    const count = isMobile ? 20 : 68;
-    flakes = Array.from({ length: count }, (_, i) => {
-      const z = 0.35 + Math.random() * 0.65;
+  function spawnCoins() {
+    const isMobile = viewW < 640;
+    const count = isMobile ? 14 : 28;
+    coins = Array.from({ length: count }, (_, i) => {
+      const z = 0.25 + Math.random() * 0.75;
       return {
-        x: Math.random() * w,
-        y: Math.random() * h,
+        x: Math.random() * viewW,
+        y: Math.random() * viewH,
         z,
-        size: (isMobile ? 8 : 10) + z * (isMobile ? 10 : 12),
-        speedY: 18 + z * 28,
-        driftX: (Math.random() - 0.5) * 9,
-        swayAmp: 7 + Math.random() * 14,
-        swayFreq: 0.4 + Math.random() * 0.55,
+        size: (isMobile ? 22 : 26) + z * (isMobile ? 20 : 28),
+        speedY: 14 + z * 22,
+        driftX: (Math.random() - 0.5) * 6,
+        swayAmp: 8 + Math.random() * 14,
+        swayFreq: 0.32 + Math.random() * 0.38,
+        tiltBase: (Math.random() - 0.5) * 0.35,
+        tiltAmp: 0.12 + Math.random() * 0.16,
+        tiltFreq: 0.4 + Math.random() * 0.45,
         phase: Math.random() * Math.PI * 2,
-        angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.9,
-        alpha: 0.25 + z * 0.38,
-        sprite: sprites[i % sprites.length]
+        alpha: 0.16 + z * 0.28,
+        coinIdx: i % COIN_NAMES.length
       };
     });
+    // Sort far-to-near once so depth overlap looks natural
+    coins.sort((a, b) => a.z - b.z);
   }
 
   window.addEventListener("pointermove", e => {
-    windOffset = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 20;
+    windTarget = (e.clientX / Math.max(1, viewW) - 0.5) * 18;
   }, { passive: true });
   window.addEventListener("resize", resize);
   resize();
 
   function render(now) {
-    const dt = Math.min(0.05, (now - lastTime) * 0.001);
+    const rawDt = (now - lastTime) * 0.001;
+    const dt = Math.min(0.05, Math.max(0, rawDt));
     lastTime = now;
     const t = now * 0.001;
-    const w = window.innerWidth;
-    const h = window.innerHeight;
 
-    ctx.clearRect(0, 0, w, h);
+    // Frame-rate independent exponential smoothing for buttery mouse wind
+    const smoothFactor = 1 - Math.exp(-3.8 * dt);
+    windCurrent += (windTarget - windCurrent) * smoothFactor;
 
-    for (let i = 0; i < flakes.length; i++) {
-      const f = flakes[i];
+    ctx.clearRect(0, 0, viewW, viewH);
+
+    for (let i = 0; i < coins.length; i++) {
+      const c = coins[i];
       if (!reducedMotion.matches) {
-        f.y += f.speedY * dt;
-        f.x += (f.driftX + windOffset * f.z * 0.4) * dt;
-        f.angle += f.spin * dt;
+        c.y += c.speedY * dt;
+        c.x += (c.driftX + windCurrent * c.z * 0.55) * dt;
       }
 
-      const drawX = f.x + Math.sin(t * f.swayFreq + f.phase) * f.swayAmp;
+      const drawX = c.x + Math.sin(t * c.swayFreq + c.phase) * c.swayAmp;
+      const angle = c.tiltBase + Math.sin(t * c.tiltFreq + c.phase) * c.tiltAmp;
 
-      if (!reducedMotion.matches && f.y > h + f.size) {
-        f.y = -18 - Math.random() * 24;
-        f.x = Math.random() * w;
+      if (!reducedMotion.matches && c.y > viewH + c.size) {
+        c.y = -c.size - Math.random() * 32;
+        c.x = Math.random() * viewW;
       }
 
-      if (f.x < -24) f.x = w + 24;
-      if (f.x > w + 24) f.x = -24;
+      if (c.x < -c.size) c.x = viewW + c.size;
+      if (c.x > viewW + c.size) c.x = -c.size;
+
+      const sp = sprites[c.coinIdx];
+      if (!sp) continue;
+      const tex = c.size * dpr > 76 ? sp.lg : sp.sm;
 
       ctx.save();
-      ctx.globalAlpha = f.alpha;
-      ctx.translate(drawX, f.y);
-      ctx.rotate(f.angle);
-      ctx.drawImage(f.sprite, -f.size * 0.5, -f.size * 0.5, f.size, f.size);
+      ctx.globalAlpha = c.alpha;
+      ctx.translate(drawX, c.y);
+      ctx.rotate(angle);
+      ctx.drawImage(tex, -c.size * 0.5, -c.size * 0.5, c.size, c.size);
       ctx.restore();
     }
     ctx.globalAlpha = 1;
