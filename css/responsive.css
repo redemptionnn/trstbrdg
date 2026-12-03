@@ -238,6 +238,10 @@
     top: -3px;
   }
 
+  .flow-step--1 .dock-plane {
+    transform: rotate(90deg);
+  }
+
   .flow-step::before {
     content: "";
     position: absolute;

@@ -86,6 +86,8 @@
       return;
     }
 
+    const isVertical = window.innerWidth <= 560;
+    const baseDeg = isVertical ? 90 : 0;
     const elapsed = now % CYCLE;
 
     // 4-second calm resting state after each completed cycle
@@ -94,7 +96,7 @@
       const keepDone = pauseElapsed < PAUSE_MS - 350;
 
       plane.style.opacity = "1";
-      plane.style.transform = `translate3d(${pts[0].x.toFixed(2)}px, ${pts[0].y.toFixed(2)}px, 0) rotateZ(0deg) scale(1)`;
+      plane.style.transform = `translate3d(${pts[0].x.toFixed(2)}px, ${pts[0].y.toFixed(2)}px, 0) rotateZ(${baseDeg}deg) scale(1)`;
       pkg.style.opacity = "0";
       payout.style.opacity = "0";
 
@@ -123,12 +125,16 @@
     // 1) Paper Plane flight: Step 1 -> Step 2 (pure analytic Bezier arc)
     if (t < 0.04) {
       const u = ease(t / 0.04);
+      const startY = isVertical ? pts[0].y + 2 * u : pts[0].y - 2 * u;
+      const startDeg = baseDeg + (isVertical ? 6 * u : -12 * u);
       plane.style.opacity = "1";
-      plane.style.transform = `translate3d(${pts[0].x.toFixed(2)}px, ${(pts[0].y - 2 * u).toFixed(2)}px, 0) rotateZ(${(-12 * u).toFixed(2)}deg) scale(${(1 + 0.08 * u).toFixed(3)})`;
+      plane.style.transform = `translate3d(${pts[0].x.toFixed(2)}px, ${startY.toFixed(2)}px, 0) rotateZ(${startDeg.toFixed(2)}deg) scale(${(1 + 0.08 * u).toFixed(3)})`;
     } else if (t < 0.28) {
       const raw = (t - 0.04) / 0.24;
       const u = ease(raw);
-      const pos = bezierQ({ x: pts[0].x, y: pts[0].y - 2 }, { x: pts[1].x, y: pts[1].y + 1 }, 26, u);
+      const pos = isVertical
+        ? bezierQ({ x: pts[0].x, y: pts[0].y + 2 }, { x: pts[1].x, y: pts[1].y - 1 }, 26, u)
+        : bezierQ({ x: pts[0].x, y: pts[0].y - 2 }, { x: pts[1].x, y: pts[1].y + 1 }, 26, u);
       const fadeOut = raw > 0.84 ? Math.max(0, 1 - (raw - 0.84) / 0.16) : 1;
       const sc = raw > 0.84 ? 1.05 - ((raw - 0.84) / 0.16) * 0.7 : 1.08 + Math.sin(raw * Math.PI) * 0.1;
       plane.style.opacity = fadeOut.toFixed(3);
@@ -136,7 +142,7 @@
     } else if (t >= 0.90) {
       const u = ease((t - 0.90) / 0.10);
       plane.style.opacity = u.toFixed(3);
-      plane.style.transform = `translate3d(${pts[0].x.toFixed(2)}px, ${pts[0].y.toFixed(2)}px, 0) rotateZ(0deg) scale(${(0.85 + 0.15 * u).toFixed(3)})`;
+      plane.style.transform = `translate3d(${pts[0].x.toFixed(2)}px, ${pts[0].y.toFixed(2)}px, 0) rotateZ(${baseDeg}deg) scale(${(0.85 + 0.15 * u).toFixed(3)})`;
     } else {
       plane.style.opacity = "0";
     }
